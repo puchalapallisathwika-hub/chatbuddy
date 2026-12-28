@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatBuddy — Your Friendly Chat Assistant</title>
+  <meta name="description" content="ChatBuddy is a modern, friendly, rule-based chat assistant with instant replies, typing animations, chat history, and light/dark themes. No API keys required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/jpeg" href="assets/robot-avatar.jpg" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand" aria-label="ChatBuddy Home">
+        <span class="brand-logo">
+          <img src="assets/robot-avatar.jpg" alt="ChatBuddy logo" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ChatBuddy</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+        </span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#chat" class="nav-link">Chat</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn theme-toggle"
+          type="button"
+          aria-label="Toggle light or dark mode"
+          title="Switch Theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#chat" class="btn btn-primary btn-sm nav-cta">
+          <span>Start Chat</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          class="icon-btn mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#chat" class="mobile-nav-link">Chat</a>
+      <a href="#features" class="mobile-nav-link">Features</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#chat" class="btn btn-primary mobile-nav-cta">Start Chatting Now</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Home Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Always Online &bull; Zero API Keys Needed</span>
+            </div>
+
+            <h1 class="hero-title">
+              Meet ChatBuddy —<br />
+              Your Friendly<br />
+              <span class="gradient-highlight">Chat Assistant</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Say hello to fast, friendly, and effortless conversations. Powered by a smart rule-based engine with instant replies, typing animations, chat history, and sleek light &amp; dark modes.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#chat" class="btn btn-white btn-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Try ChatBuddy Free</span>
+              </a>
+              <a href="#features" class="btn btn-glass btn-lg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span>Explore Features</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>24/7</strong>
+                <span>Ready to chat</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong>&lt;1s</strong>
+                <span>Instant replies</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="hero-stat">
+                <strong>100%</strong>
+                <span>Free &amp; private</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="mascot-glow-ring" aria-hidden="true"></div>
+            <div class="mascot-frame">
+              <img src="assets/hero-mascot.jpg" alt="Cute 3D white and purple ChatBuddy robot mascot waving happily" class="hero-mascot" />
+            </div>
+
+            <div class="float-pill float-pill-1" aria-hidden="true">
+              <span class="pill-dot green"></span>
+              Available 24/7
+            </div>
+            <div class="float-pill float-pill-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              Instant Replies
+            </div>
+            <div class="float-pill float-pill-3" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Friendly &amp; Safe
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Chatbot Dashboard Section -->
+    <section id="chat" class="chat-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Dashboard</span>
+          <h2 class="section-title">Start chatting with <span class="text-gradient">ChatBuddy</span></h2>
+          <p class="section-subtitle">Type any message below or tap a suggested prompt. Switch conversations, search your history, or toggle light and dark mode anytime.</p>
+        </div>
+
+        <div class="chat-dashboard" id="chatDashboard">
+          <!-- Sidebar Overlay for Mobile -->
+          <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+          <!-- Left Sidebar: Chat History -->
+          <aside class="chat-sidebar" id="chatSidebar" aria-label="Chat History">
+            <div class="sidebar-top">
+              <div class="sidebar-brand">
+                <img src="assets/robot-avatar.jpg" alt="ChatBuddy icon" />
+                <span>Conversations</span>
+              </div>
+              <button
+                id="closeSidebarBtn"
+                class="icon-btn sidebar-close-btn"
+                type="button"
+                aria-label="Close chat history sidebar"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <button id="newChatBtn" class="btn btn-primary btn-new-chat" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span>New Chat</span>
+            </button>
+
+            <div class="history-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                id="historySearchInput"
+                type="search"
+                placeholder="Search chat history..."
+                aria-label="Search chat history"
+              />
+            </div>
+
+            <div class="history-list" id="historyList" role="list">
+              <!-- Populated dynamically by chatbot.js -->
+            </div>
+
+            <div class="sidebar-footer">
+              <div class="engine-card">
+                <span class="engine-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="3"></rect>
+                    <circle cx="12" cy="5" r="2"></circle>
+                    <path d="M12 7v4"></path>
+                    <line x1="8" y1="16" x2="8" y2="16"></line>
+                    <line x1="16" y1="16" x2="16" y2="16"></line>
+                  </svg>
+                </span>
+                <div class="engine-meta">
+                  <strong>Rule-Based Engine</strong>
+                  <span><i class="status-dot-sm"></i> Saved locally</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Chat Area -->
+          <div class="chat-main">
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <div class="chat-header-left">
+                <button
+                  id="openSidebarBtn"
+                  class="icon-btn sidebar-open-btn"
+                  type="button"
+                  aria-label="Open chat history"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M3 6h18M3 12h12M3 18h18"></path>
+                  </svg>
+                </button>
+                <div class="bot-header-avatar">
+                  <img src="assets/robot-avatar.jpg" alt="ChatBuddy avatar" />
+                  <span class="online-indicator" aria-hidden="true"></span>
+                </div>
+                <div class="chat-header-info">
+                  <div class="chat-header-title-row">
+                    <h3>ChatBuddy</h3>
+                    <span class="live-badge">Online</span>
+                  </div>
+                  <p id="activeChatSubtitle">Your friendly assistant &bull; Instant replies</p>
+                </div>
+              </div>
+
+              <div class="chat-header-actions">
+                <button
+                  id="restartChatBtn"
+                  class="action-btn"
+                  type="button"
+                  title="Restart conversation with a fresh greeting"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span class="action-btn-label">Restart</span>
+                </button>
+                <button
+                  id="clearChatBtn"
+                  class="action-btn action-btn-danger"
+                  type="button"
+                  title="Clear all messages in this chat"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6M14 11v6"></path>
+                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+                  </svg>
+                  <span class="action-btn-label">Clear Chat</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Messages Scroll Container -->
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat conversation">
+              <!-- Messages rendered dynamically by chatbot.js -->
+            </div>
+
+            <!-- Suggested Questions -->
+            <div class="suggested-bar" aria-label="Suggested questions">
+              <span class="suggested-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"></path>
+                </svg>
+                Try:
+              </span>
+              <div class="suggested-chips" id="suggestedChips">
+                <button type="button" class="chip" data-prompt="Hello">Hello</button>
+                <button type="button" class="chip" data-prompt="How are you?">How are you?</button>
+                <button type="button" class="chip" data-prompt="What is your name?">What is your name?</button>
+                <button type="button" class="chip" data-prompt="What can you do?">What can you do?</button>
+                <button type="button" class="chip" data-prompt="Thank you">Thank you</button>
+                <button type="button" class="chip" data-prompt="Bye">Bye</button>
+              </div>
+            </div>
+
+            <!-- Input Composer -->
+            <form class="chat-composer" id="chatForm" autocomplete="off">
+              <div class="composer-box">
+                <input
+                  id="messageInput"
+                  type="text"
+                  placeholder="Type your message here..."
+                  aria-label="Type your message"
+                  maxlength="400"
+                />
+                <button
+                  id="sendBtn"
+                  class="send-btn"
+                  type="submit"
+                  aria-label="Send message"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 2 11 13"></path>
+                    <path d="M22 2 15 22 11 13 2 9 22 2z"></path>
+                  </svg>
+                </button>
+              </div>
+              <div class="composer-hint">
+                <span>Press <kbd>Enter</kbd> or click Send &bull; Case-insensitive matching enabled</span>
+                <span id="charCount">0/400</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Why ChatBuddy</span>
+          <h2 class="section-title">Everything you expect from a <span class="text-gradient">modern chat app</span></h2>
+          <p class="section-subtitle">Crafted with clean design, smooth micro-interactions, and dependable rule-based intelligence — no subscriptions or API keys needed.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon icon-purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3>Instant Rule-Based Replies</h3>
+            <p>Clean <code>if / else if</code> rules recognize greetings, questions, thanks, and goodbyes in uppercase, lowercase, or mixed case — with helpful fallbacks for unknown input.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
+                <circle cx="12" cy="10" r="1" fill="currentColor"></circle>
+                <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h3>Typing Animation &amp; Timestamps</h3>
+            <p>Smooth animated typing dots make conversations feel lively and responsive, while crisp timestamps keep every exchange easy to follow.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"></path>
+              </svg>
+            </div>
+            <h3>Suggested Quick Questions</h3>
+            <p>One-tap prompt chips let visitors test ChatBuddy immediately without guessing what to type, alongside full keyboard and Send button support.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+            </div>
+            <h3>Chat History &amp; Session Controls</h3>
+            <p>Browse past conversations in the searchable sidebar, start new chats, clear the current thread, or restart anytime — all saved locally in your browser.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-sky">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </div>
+            <h3>Light &amp; Dark Mode</h3>
+            <p>Enjoy a bright, airy purple-and-white interface by day or switch smoothly to a sleek, eye-friendly dark purple dashboard at night.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-fuchsia">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8M12 18v3"></path>
+              </svg>
+            </div>
+            <h3>Responsive Across Every Device</h3>
+            <p>Thoughtfully crafted layouts scale smoothly from desktop monitors to tablets and smartphones, complete with collapsible navigation and history drawers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual-card">
+            <div class="about-image-wrap">
+              <img src="assets/robot-about.jpg" alt="Cute ChatBuddy robot sitting on a glowing purple-blue cloud holding a chat bubble" />
+            </div>
+            <div class="about-caption">
+              <span class="caption-badge">No API Keys</span>
+              <p>100% self-contained rule-based assistant running cleanly in the browser or Python CLI.</p>
+            </div>
+          </div>
+
+          <div class="about-content">
+            <span class="section-eyebrow">About ChatBuddy</span>
+            <h2 class="section-title">Simple logic, <span class="text-gradient">delightful experience</span></h2>
+            <p class="about-text">
+              ChatBuddy was built to prove that a rule-based chatbot doesn't have to look plain or dated. Beneath its modern AI-style interface lies clean, transparent programming fundamentals: <strong>input normalization loops</strong>, <strong>modular functions</strong>, and clear <strong><code>if / elif / else</code></strong> decision rules that handle uppercase and lowercase messages effortlessly.
+            </p>
+            <p class="about-text">
+              Run it right here in your browser with JavaScript, or launch the included standalone <code>chatbuddy.py</code> terminal companion using Python. Zero paid APIs, zero external tracking, and complete privacy.
+            </p>
+
+            <!-- Interactive Code Showcase -->
+            <div class="code-card">
+              <div class="code-header">
+                <div class="code-tabs" role="tablist" aria-label="Chatbot logic source code">
+                  <button type="button" class="code-tab active" data-tab="js" role="tab" aria-selected="true">chatbot.js</button>
+                  <button type="button" class="code-tab" data-tab="py" role="tab" aria-selected="false">chatbuddy.py</button>
+                </div>
+                <button type="button" class="copy-code-btn" id="copyCodeBtn" title="Copy snippet">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre class="code-body" id="codePanelJs"><code><span class="tok-kw">function</span> <span class="tok-fn">getChatbotReply</span>(userMessage) {
+  <span class="tok-kw">const</span> clean = <span class="tok-fn">normalizeMessage</span>(userMessage);
+
+  <span class="tok-kw">if</span> (clean === <span class="tok-str">"hello"</span> || clean === <span class="tok-str">"hi"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"Hi! Welcome to ChatBuddy!"</span>;
+  } <span class="tok-kw">else if</span> (clean === <span class="tok-str">"how are you"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"I'm fine, thanks! How can I help you?"</span>;
+  } <span class="tok-kw">else if</span> (clean === <span class="tok-str">"what is your name"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"I'm ChatBuddy, your friendly assistant!"</span>;
+  } <span class="tok-kw">else if</span> (clean === <span class="tok-str">"what can you do"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"I can chat with you and answer basic questions!"</span>;
+  } <span class="tok-kw">else if</span> (clean === <span class="tok-str">"thank you"</span> || clean === <span class="tok-str">"thanks"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"You're welcome!"</span>;
+  } <span class="tok-kw">else if</span> (clean === <span class="tok-str">"bye"</span> || clean === <span class="tok-str">"goodbye"</span>) {
+    <span class="tok-kw">return</span> <span class="tok-str">"Goodbye! Have a wonderful day!"</span>;
+  } <span class="tok-kw">else</span> {
+    <span class="tok-kw">return</span> <span class="tok-str">"I'm not sure how to answer that yet! Try asking \"Hello\", \"How are you?\", \"What is your name?\", \"What can you do?\", \"Thank you\", or \"Bye\"."</span>;
+  }
+}</code></pre>
+              <pre class="code-body" id="codePanelPy" hidden><code><span class="tok-kw">def</span> <span class="tok-fn">get_chatbot_reply</span>(user_message):
+    clean = <span class="tok-fn">normalize_message</span>(user_message)
+
+    <span class="tok-kw">if</span> clean <span class="tok-kw">in</span> (<span class="tok-str">"hello"</span>, <span class="tok-str">"hi"</span>):
+        <span class="tok-kw">return</span> <span class="tok-str">"Hi! Welcome to ChatBuddy!"</span>
+    <span class="tok-kw">elif</span> clean == <span class="tok-str">"how are you"</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"I'm fine, thanks! How can I help you?"</span>
+    <span class="tok-kw">elif</span> clean == <span class="tok-str">"what is your name"</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"I'm ChatBuddy, your friendly assistant!"</span>
+    <span class="tok-kw">elif</span> clean == <span class="tok-str">"what can you do"</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"I can chat with you and answer basic questions!"</span>
+    <span class="tok-kw">elif</span> clean <span class="tok-kw">in</span> (<span class="tok-str">"thank you"</span>, <span class="tok-str">"thanks"</span>):
+        <span class="tok-kw">return</span> <span class="tok-str">"You're welcome!"</span>
+    <span class="tok-kw">elif</span> clean <span class="tok-kw">in</span> (<span class="tok-str">"bye"</span>, <span class="tok-str">"goodbye"</span>):
+        <span class="tok-kw">return</span> <span class="tok-str">"Goodbye! Have a wonderful day!"</span>
+    <span class="tok-kw">else</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"I'm not sure how to answer that yet! Try asking 'Hello', 'How are you?', 'What is your name?', 'What can you do?', 'Thank you', or 'Bye'."</span></code></pre>
+            </div>
+
+            <div class="supported-phrases">
+              <span class="phrases-title">Supported core phrases:</span>
+              <div class="phrases-list">
+                <span>Hello</span>
+                <span>How are you?</span>
+                <span>What is your name?</span>
+                <span>What can you do?</span>
+                <span>Thank you</span>
+                <span>Bye</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand">
+            <span class="brand-logo">
+              <img src="assets/robot-avatar.jpg" alt="ChatBuddy logo" />
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">ChatBuddy</span>
+              <span class="brand-dot" aria-hidden="true"></span>
+            </span>
+          </a>
+          <p class="footer-tagline">Your friendly chat assistant designed for fast, delightful, and privacy-first conversations — completely free with no API keys required.</p>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#chat">Chat Dashboard</a>
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h4>Built With</h4>
+          <span>HTML5 &amp; CSS3</span>
+          <span>Vanilla JavaScript</span>
+          <span>Python 3 Companion</span>
+          <span>Local Storage History</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footerYear">2026</span> <strong>ChatBuddy</strong> &mdash; Your Friendly Chat Assistant.</p>
+        <p class="footer-credits">Designed &amp; crafted with care &bull; Rule-based conversation engine</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="chatbot.js"></script>
+</body>
+</html>
